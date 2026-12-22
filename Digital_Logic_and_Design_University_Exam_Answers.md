@@ -42,24 +42,24 @@
 
 ---
 
-## Q2. Convert \((2FA)_{16}\) to decimal. **[3 marks]**
+## Q2. Convert $(2FA)_{16}$ to decimal. **[3 marks]**
 
 **Answer:** In hexadecimal, `F = 15` and `A = 10`.
 
 Using positional weights:
 
-\[
+$$
 (2FA)_{16}=2\times16^2+15\times16^1+10\times16^0
-\]
+$$
 
-\[
-=2\times256+15\times16+10\times1
+$$
+=2\times256+15\times16+10\times1 \\
 =512+240+10
-\]
+$$
 
-\[
+$$
 \boxed{(2FA)_{16}=(762)_{10}}
-\]
+$$
 
 **Answer: 762 (decimal).**
 
@@ -82,26 +82,26 @@ Using positional weights:
   00110100
 ```
 
-\[
+$$
 \boxed{\text{2's complement}=00110100}
-\]
+$$
 
 ---
 
-## Q4. State the absorption laws and prove that \(A+AB=A\). **[3 marks]**
+## Q4. State the absorption laws and prove that $A+AB=A$. **[3 marks]**
 
 **Answer:** The two **absorption laws** are:
 
-1. \(\boxed{A+AB=A}\)
-2. \(\boxed{A(A+B)=A}\)
+1. $\boxed{A+AB=A}$
+2. $\boxed{A(A+B)=A}$
 
 **Proof:**
 
-\[
+$$
 A+AB=A(1+B)=A\times1=\boxed{A}
-\]
+$$
 
-This uses the Boolean identity \(1+B=1\).
+This uses the Boolean identity $1+B=1$.
 
 **Truth-table verification:**
 
@@ -120,8 +120,8 @@ The columns `A + AB` and `A` are identical; hence the law is verified.
 
 **Answer:**
 
-- **Minterm:** An AND (product) term in which every variable appears exactly once, either complemented or uncomplemented. It is `1` for exactly one input combination. Example: \(A'B\), which is `1` only for \(A=0,B=1\).
-- **Maxterm:** An OR (sum) term in which every variable appears exactly once, either complemented or uncomplemented. It is `0` for exactly one input combination. Example: \(A+B'\), which is `0` only for \(A=0,B=1\).
+- **Minterm:** An AND (product) term in which every variable appears exactly once, either complemented or uncomplemented. It is `1` for exactly one input combination. Example: $A'B$, which is `1` only for $A=0,B=1$.
+- **Maxterm:** An OR (sum) term in which every variable appears exactly once, either complemented or uncomplemented. It is `0` for exactly one input combination. Example: $A+B'$, which is `0` only for $A=0,B=1$.
 
 | Minterm | Maxterm |
 |---|---|
@@ -137,27 +137,27 @@ The columns `A + AB` and `A` are identical; hence the law is verified.
 
 **Using NAND:**
 
-\[
+$$
 A'=A\ NAND\ A
-\]
-\[
+$$
+$$
 AB=(A\ NAND\ B)\ NAND\ (A\ NAND\ B)
-\]
-\[
+$$
+$$
 A+B=(A\ NAND\ A)\ NAND\ (B\ NAND\ B)
-\]
+$$
 
 **Using NOR:**
 
-\[
+$$
 A'=A\ NOR\ A
-\]
-\[
+$$
+$$
 A+B=(A\ NOR\ B)\ NOR\ (A\ NOR\ B)
-\]
-\[
+$$
+$$
 AB=(A\ NOR\ A)\ NOR\ (B\ NOR\ B)
-\]
+$$
 
 **Conclusion:** Any Boolean logic circuit can be implemented using only NAND gates or only NOR gates.
 
@@ -181,48 +181,48 @@ AB=(A\ NOR\ A)\ NOR\ (B\ NOR\ B)
 
 ---
 
-## Q8. Write the Boolean expressions for Sum and \(C_{out}\) of a full adder. **[3 marks]**
+## Q8. Write the Boolean expressions for Sum and $C_{out}$ of a full adder. **[3 marks]**
 
-**Answer:** A **full adder** adds three one-bit inputs: \(A\), \(B\) and carry input \(C_{in}\).
+**Answer:** A **full adder** adds three one-bit inputs: $A$, $B$ and carry input $C_{in}$.
 
 **Sum:**
 
-\[
+$$
 \boxed{Sum=A\oplus B\oplus C_{in}}
-\]
+$$
 
 **Carry output:**
 
-\[
+$$
 \boxed{C_{out}=AB+AC_{in}+BC_{in}}
-\]
+$$
 
 Equivalent expression:
 
-\[
+$$
 C_{out}=AB+C_{in}(A\oplus B)
-\]
+$$
 
-Here, \(\oplus\) means XOR, `+` means OR, and multiplication means AND.
+Here, $\oplus$ means XOR, `+` means OR, and multiplication means AND.
 
 ---
 
 ## Q9. Write the Boolean expression for a 2:1 MUX. **[3 marks]**
 
-**Answer:** A **2:1 Multiplexer (MUX)** selects one of two inputs and sends it to one output. It has data inputs \(I_0,I_1\), select line \(S\), and output \(Y\).
+**Answer:** A **2:1 Multiplexer (MUX)** selects one of two inputs and sends it to one output. It has data inputs $I_0,I_1$, select line $S$, and output $Y$.
 
-\[
+$$
 \boxed{Y=S'I_0+SI_1}
-\]
+$$
 
 | S | Output Y |
 |---:|---|
-| 0 | \(I_0\) |
-| 1 | \(I_1\) |
+| 0 | $I_0$ |
+| 1 | $I_1$ |
 
 <img src="images/04_a_q9_mux_2_to_1.png" alt="2:1 Multiplexer Block Diagram" width="380">
 
-When \(S=0\), input \(I_0\) is selected; when \(S=1\), input \(I_1\) is selected.
+When $S=0$, input $I_0$ is selected; when $S=1$, input $I_1$ is selected.
 
 ---
 
@@ -232,7 +232,7 @@ When \(S=0\), input \(I_0\) is selected; when \(S=1\), input \(I_1\) is selected
 
 | Encoder | Decoder |
 |---|---|
-| Converts \(2^n\) input lines into \(n\) coded output bits (basic encoder) | Converts \(n\) input bits into up to \(2^n\) output lines |
+| Converts $2^n$ input lines into $n$ coded output bits (basic encoder) | Converts $n$ input bits into up to $2^n$ output lines |
 | Performs coding | Performs decoding |
 | Example: 4-to-2 encoder | Example: 2-to-4 decoder |
 | Keypad encoding | Memory or device selection |
@@ -258,15 +258,15 @@ When \(S=0\), input \(I_0\) is selected; when \(S=1\), input \(I_1\) is selected
 
 ## Q12. Find the minimum number of flip-flops required for MOD-6 and MOD-20 counters. **[3 marks]**
 
-**Answer:** For a MOD-\(M\) counter, the minimum number of flip-flops is:
+**Answer:** For a MOD-$M$ counter, the minimum number of flip-flops is:
 
-\[
+$$
 \boxed{n=\lceil\log_2 M\rceil}
-\]
+$$
 
-**MOD-6:** \(2^2=4<6\), while \(2^3=8\geq6\). Therefore, **3 flip-flops** are required.
+**MOD-6:** $2^2=4<6$, while $2^3=8\geq6$. Therefore, **3 flip-flops** are required.
 
-**MOD-20:** \(2^4=16<20\), while \(2^5=32\geq20\). Therefore, **5 flip-flops** are required.
+**MOD-20:** $2^4=16<20$, while $2^5=32\geq20$. Therefore, **5 flip-flops** are required.
 
 | Counter | Minimum flip-flops |
 |---|---:|
@@ -295,15 +295,15 @@ When \(S=0\), input \(I_0\) is selected; when \(S=1\), input \(I_1\) is selected
 
 ## Q14. Write the state table of a MOD-4 counter. **[3 marks]**
 
-**Answer:** A **MOD-4 counter** has four distinct states and requires two flip-flops because \(2^2=4\).
+**Answer:** A **MOD-4 counter** has four distinct states and requires two flip-flops because $2^2=4$.
 
 Count sequence:
 
-\[
+$$
 00\rightarrow01\rightarrow10\rightarrow11\rightarrow00
-\]
+$$
 
-| Present state \(Q_1Q_0\) | Next state \(Q_1^+Q_0^+\) |
+| Present state $Q_1Q_0$ | Next state $Q_1^+Q_0^+$ |
 |---|---|
 | 00 | 01 |
 | 01 | 10 |
@@ -325,7 +325,7 @@ The counter repeats after four clock pulses.
 | Moore model | Mealy model |
 |---|---|
 | Output depends only on present state | Output depends on present state and input |
-| \(Z=f(Q)\) | \(Z=f(Q,X)\) |
+| $Z=f(Q)$ | $Z=f(Q,X)$ |
 | Output is associated with states | Output is associated with transitions |
 | Output generally changes after a state transition | Output may change when input changes |
 | May require more states for equivalent behavior | Often uses fewer states for equivalent behavior |
@@ -334,37 +334,37 @@ The counter repeats after four clock pulses.
 
 # Section B — 6-Mark Questions (15)
 
-## Q1. Explain positional notation with examples for binary, octal and hexadecimal. Convert \(101.101_2\) to decimal. **[6 marks]**
+## Q1. Explain positional notation with examples for binary, octal and hexadecimal. Convert $101.101_2$ to decimal. **[6 marks]**
 
 **Answer:** **Positional notation** is a number representation system in which the value of each digit depends on the digit and its position. Each position has a weight equal to a power of the number-system base (radix).
 
 **General formula:**
 
-\[
+$$
 N=\sum_i d_i r^i
-\]
+$$
 
-where \(d_i\) is the digit, \(r\) is the base, and positions right of the radix point have negative powers.
+where $d_i$ is the digit, $r$ is the base, and positions right of the radix point have negative powers.
 
 ### 1. Binary number system
 
 - Base = 2; digits = 0 and 1.
 - Example:
 
-\[
-(1011)_2=1(2^3)+0(2^2)+1(2^1)+1(2^0)
+$$
+(1011)_2=1(2^3)+0(2^2)+1(2^1)+1(2^0) \\
 =8+0+2+1=\boxed{11_{10}}
-\]
+$$
 
 ### 2. Octal number system
 
 - Base = 8; digits = 0 to 7.
 - Example:
 
-\[
-(725)_8=7(8^2)+2(8^1)+5(8^0)
+$$
+(725)_8=7(8^2)+2(8^1)+5(8^0) \\
 =448+16+5=\boxed{469_{10}}
-\]
+$$
 
 ### 3. Hexadecimal number system
 
@@ -372,29 +372,29 @@ where \(d_i\) is the digit, \(r\) is the base, and positions right of the radix 
 - A=10, B=11, C=12, D=13, E=14, F=15.
 - Example:
 
-\[
+$$
 (2A)_{16}=2(16^1)+10(16^0)=32+10=\boxed{42_{10}}
-\]
+$$
 
-### 4. Convert \((101.101)_2\) to decimal
+### 4. Convert $(101.101)_2$ to decimal
 
 Expand each bit using powers of 2:
 
-\[
+$$
 (101.101)_2=1(2^2)+0(2^1)+1(2^0)+1(2^{-1})+0(2^{-2})+1(2^{-3})
-\]
+$$
 
-\[
+$$
 =4+0+1+0.5+0+0.125
-\]
+$$
 
-\[
+$$
 \boxed{(101.101)_2=(5.625)_{10}}
-\]
+$$
 
 **Positional-weight chart:**
 
-| Position | \(2^2\) | \(2^1\) | \(2^0\) | Point | \(2^{-1}\) | \(2^{-2}\) | \(2^{-3}\) |
+| Position | $2^2$ | $2^1$ | $2^0$ | Point | $2^{-1}$ | $2^{-2}$ | $2^{-3}$ |
 |---|---:|---:|---:|---|---:|---:|---:|
 | Weight | 4 | 2 | 1 | . | 0.5 | 0.25 | 0.125 |
 | Digit | 1 | 0 | 1 | . | 1 | 0 | 1 |
@@ -403,23 +403,23 @@ Expand each bit using powers of 2:
 
 ---
 
-## Q2. Convert \((725)_8\) to decimal and then binary. Also convert \((3AF)_{16}\) to decimal and then binary. **[6 marks]**
+## Q2. Convert $(725)_8$ to decimal and then binary. Also convert $(3AF)_{16}$ to decimal and then binary. **[6 marks]**
 
 **Answer:**
 
 ### Part A — Octal to decimal
 
-\[
+$$
 (725)_8=7(8^2)+2(8^1)+5(8^0)
-\]
+$$
 
-\[
+$$
 =7(64)+2(8)+5=448+16+5
-\]
+$$
 
-\[
+$$
 \boxed{(725)_8=(469)_{10}}
-\]
+$$
 
 ### Octal to binary
 
@@ -431,29 +431,29 @@ Replace each octal digit with its 3-bit binary equivalent:
 | 2 | 010 |
 | 5 | 101 |
 
-\[
+$$
 (725)_8=(111\ 010\ 101)_2
-\]
+$$
 
-\[
+$$
 \boxed{(725)_8=(111010101)_2}
-\]
+$$
 
 ### Part B — Hexadecimal to decimal
 
 Given: A=10 and F=15.
 
-\[
+$$
 (3AF)_{16}=3(16^2)+10(16^1)+15(16^0)
-\]
+$$
 
-\[
+$$
 =768+160+15
-\]
+$$
 
-\[
+$$
 \boxed{(3AF)_{16}=(943)_{10}}
-\]
+$$
 
 ### Hexadecimal to binary
 
@@ -465,30 +465,30 @@ Replace each hexadecimal digit with its 4-bit equivalent:
 | A | 1010 |
 | F | 1111 |
 
-\[
+$$
 (3AF)_{16}=(0011\ 1010\ 1111)_2
-\]
+$$
 
 Removing leading zeros:
 
-\[
+$$
 \boxed{(3AF)_{16}=(1110101111)_2}
-\]
+$$
 
 **Final answers:**
 
 | Original number | Decimal | Binary |
 |---|---:|---|
-| \((725)_8\) | 469 | 111010101 |
-| \((3AF)_{16}\) | 943 | 1110101111 |
+| $(725)_8$ | 469 | 111010101 |
+| $(3AF)_{16}$ | 943 | 1110101111 |
 
 ---
 
-## Q3. Perform \(10110-00111\) using 2's complement and verify in decimal. Then perform \(0010-0111\) using 4-bit 2's complement and interpret the result. **[6 marks]**
+## Q3. Perform $10110-00111$ using 2's complement and verify in decimal. Then perform $0010-0111$ using 4-bit 2's complement and interpret the result. **[6 marks]**
 
 **Answer:** In 2's complement subtraction, take the 2's complement of the subtrahend and add it to the minuend. For fixed-width arithmetic, discard a carry beyond the most significant bit. If there is no carry, the result is negative and is already represented in 2's complement.
 
-### Part A — \(10110-00111\)
+### Part A — $10110-00111$
 
 **Step 1: Take the 2's complement of `00111`.**
 
@@ -514,21 +514,21 @@ Add 1:
 
 Discard the carry beyond five bits:
 
-\[
+$$
 \boxed{01111_2}
-\]
+$$
 
 **Step 3: Decimal verification.**
 
-\[
+$$
 (10110)_2=22,\qquad(00111)_2=7
-\]
+$$
 
-\[
+$$
 22-7=15=(01111)_2
-\]
+$$
 
-### Part B — \(0010-0111\) using 4-bit 2's complement
+### Part B — $0010-0111$ using 4-bit 2's complement
 
 **Step 1: Take the 2's complement of `0111`.**
 
@@ -549,16 +549,16 @@ There is no carry out. Thus the result is negative; `1011` is its 4-bit 2's comp
 
 Invert `1011` to get `0100`; add 1 to get `0101`, which is 5.
 
-\[
+$$
 \boxed{0010-0111=1011_2=-5_{10}}
-\]
+$$
 
-**Decimal check:** \(2-7=-5\).
+**Decimal check:** $2-7=-5$.
 
 | Operation | Binary result | Decimal result |
 |---|---|---:|
-| \(10110-00111\) | 01111 | +15 |
-| \(0010-0111\) | 1011 (4-bit 2's complement) | -5 |
+| $10110-00111$ | 01111 | +15 |
+| $0010-0111$ | 1011 (4-bit 2's complement) | -5 |
 
 ---
 
@@ -568,23 +568,23 @@ Invert `1011` to get `0100`; add 1 to get `0101`, which is 5.
 
 **First theorem:**
 
-\[
+$$
 \boxed{(A+B)'=A'B'}
-\]
+$$
 
 The complement of an OR operation equals the AND of the individual complements.
 
 **Second theorem:**
 
-\[
+$$
 \boxed{(AB)'=A'+B'}
-\]
+$$
 
 The complement of an AND operation equals the OR of the individual complements.
 
 ### 1. Two-variable verification table
 
-| A | B | \((A+B)'\) | \(A'B'\) | \((AB)'\) | \(A'+B'\) |
+| A | B | $(A+B)'$ | $A'B'$ | $(AB)'$ | $A'+B'$ |
 |---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 0 | 1 | 0 | 0 | 1 | 1 |
@@ -595,17 +595,17 @@ Each pair of corresponding columns is identical; both theorems are verified.
 
 ### 2. Extension to three variables
 
-\[
+$$
 \boxed{(A+B+C)'=A'B'C'}
-\]
+$$
 
-\[
+$$
 \boxed{(ABC)'=A'+B'+C'}
-\]
+$$
 
 ### 3. Three-variable verification table
 
-| A | B | C | \((A+B+C)'\) | \(A'B'C'\) | \((ABC)'\) | \(A'+B'+C'\) |
+| A | B | C | $(A+B+C)'$ | $A'B'C'$ | $(ABC)'$ | $A'+B'+C'$ |
 |---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 0 | 0 | 1 | 0 | 0 | 1 | 1 |
@@ -620,7 +620,7 @@ Each pair of corresponding columns is identical; both theorems are verified.
 
 ---
 
-## Q5. For \(F(A,B,C)=\Sigma m(0,1,4,5,6,7)\), write canonical SOP and POS expressions and simplify. **[6 marks]**
+## Q5. For $F(A,B,C)=\Sigma m(0,1,4,5,6,7)$, write canonical SOP and POS expressions and simplify. **[6 marks]**
 
 **Answer:** The function is 1 for minterms 0, 1, 4, 5, 6 and 7. It is 0 for minterms 2 and 3.
 
@@ -628,65 +628,65 @@ Each pair of corresponding columns is identical; both theorems are verified.
 
 | Minterm | Binary ABC | Product term |
 |---:|---|---|
-| \(m_0\) | 000 | \(A'B'C'\) |
-| \(m_1\) | 001 | \(A'B'C\) |
-| \(m_4\) | 100 | \(AB'C'\) |
-| \(m_5\) | 101 | \(AB'C\) |
-| \(m_6\) | 110 | \(ABC'\) |
-| \(m_7\) | 111 | \(ABC\) |
+| $m_0$ | 000 | $A'B'C'$ |
+| $m_1$ | 001 | $A'B'C$ |
+| $m_4$ | 100 | $AB'C'$ |
+| $m_5$ | 101 | $AB'C$ |
+| $m_6$ | 110 | $ABC'$ |
+| $m_7$ | 111 | $ABC$ |
 
-\[
+$$
 \boxed{F=A'B'C'+A'B'C+AB'C'+AB'C+ABC'+ABC}
-\]
+$$
 
 ### 2. Canonical POS
 
 The zero minterms are 2 and 3, so:
 
-\[
+$$
 F=\Pi M(2,3)
-\]
+$$
 
-- `010` gives \(M_2=(A+B'+C)\).
-- `011` gives \(M_3=(A+B'+C')\).
+- `010` gives $M_2=(A+B'+C)$.
+- `011` gives $M_3=(A+B'+C')$.
 
-\[
+$$
 \boxed{F=(A+B'+C)(A+B'+C')}
-\]
+$$
 
 ### 3. Simplification
 
 Pair the minterms:
 
-\[
+$$
 (m_0,m_1)\rightarrow A'B'
-\]
-\[
+$$
+$$
 (m_4,m_5)\rightarrow AB'
-\]
-\[
+$$
+$$
 (m_6,m_7)\rightarrow AB
-\]
+$$
 
 Therefore:
 
-\[
+$$
 F=A'B'+AB'+AB
-\]
+$$
 
-\[
+$$
 =B'(A'+A)+AB=B'+AB
-\]
+$$
 
-Using absorption, \(X'+XY=X'+Y\):
+Using absorption, $X'+XY=X'+Y$:
 
-\[
+$$
 \boxed{F=A+B'}
-\]
+$$
 
 ### 4. Verification table
 
-| A | B | C | Given F | \(A+B'\) |
+| A | B | C | Given F | $A+B'$ |
 |---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 1 | 1 |
 | 0 | 0 | 1 | 1 | 1 |
@@ -697,21 +697,21 @@ Using absorption, \(X'+XY=X'+Y\):
 | 1 | 1 | 0 | 1 | 1 |
 | 1 | 1 | 1 | 1 | 1 |
 
-**Final simplified expression:** \(\boxed{F=A+B'}\).
+**Final simplified expression:** $\boxed{F=A+B'}$.
 
 ---
 
 ## Q6. Implement AND, OR and NOT gates using only NAND gates. Draw the circuits. **[6 marks]**
 
-**Answer:** A NAND gate produces \(Y=(AB)'\). It is a universal gate because NOT, AND and OR can all be constructed using NAND gates.
+**Answer:** A NAND gate produces $Y=(AB)'$. It is a universal gate because NOT, AND and OR can all be constructed using NAND gates.
 
 ### 1. NOT using NAND
 
 Connect both inputs of the NAND gate to A:
 
-\[
+$$
 \boxed{Y=A\ NAND\ A=A'}
-\]
+$$
 
 <img src="images/08_b_q6_not_nand.png" alt="NOT Gate using NAND" width="380">
 
@@ -719,23 +719,23 @@ Connect both inputs of the NAND gate to A:
 
 First NAND the inputs, then invert that output using another NAND with its inputs joined:
 
-\[
+$$
 X=(AB)',\qquad Y=(X\cdot X)'=X'=AB
-\]
+$$
 
 <img src="images/09_b_q6_and_nand.png" alt="AND Gate using NAND" width="490">
 
 ### 3. OR using NAND
 
-Using De Morgan's theorem, \(A+B=(A'B')'\).
+Using De Morgan's theorem, $A+B=(A'B')'$.
 
-\[
+$$
 A'=A\ NAND\ A,\quad B'=B\ NAND\ B
-\]
+$$
 
-\[
+$$
 \boxed{Y=A'\ NAND\ B'=A+B}
-\]
+$$
 
 <img src="images/10_b_q6_or_nand.png" alt="OR Gate using NAND" width="520">
 
@@ -743,30 +743,30 @@ A'=A\ NAND\ A,\quad B'=B\ NAND\ B
 
 | Required gate | NAND-only expression | NAND gates required |
 |---|---|---:|
-| NOT | \(A\ NAND\ A\) | 1 |
-| AND | \((A\ NAND\ B)\ NAND\ (A\ NAND\ B)\) | 2 |
-| OR | \((A\ NAND\ A)\ NAND\ (B\ NAND\ B)\) | 3 |
+| NOT | $A\ NAND\ A$ | 1 |
+| AND | $(A\ NAND\ B)\ NAND\ (A\ NAND\ B)$ | 2 |
+| OR | $(A\ NAND\ A)\ NAND\ (B\ NAND\ B)$ | 3 |
 
 **Conclusion:** NOT, AND and OR can be built entirely from NAND gates; therefore NAND is universal.
 
 ---
 
-## Q7. Simplify \(F(A,B,C)=\Sigma m(3,5,6,7)\) using a K-map. **[6 marks]**
+## Q7. Simplify $F(A,B,C)=\Sigma m(3,5,6,7)$ using a K-map. **[6 marks]**
 
 **Answer:** Given:
 
-\[
+$$
 F(A,B,C)=\Sigma m(3,5,6,7)
-\]
+$$
 
 ### 1. Convert minterms to binary
 
 | Minterm | A | B | C |
 |---:|---:|---:|---:|
-| \(m_3\) | 0 | 1 | 1 |
-| \(m_5\) | 1 | 0 | 1 |
-| \(m_6\) | 1 | 1 | 0 |
-| \(m_7\) | 1 | 1 | 1 |
+| $m_3$ | 0 | 1 | 1 |
+| $m_5$ | 1 | 0 | 1 |
+| $m_6$ | 1 | 1 | 0 |
+| $m_7$ | 1 | 1 | 1 |
 
 ### 2. Three-variable K-map
 
@@ -779,25 +779,25 @@ Columns use Gray-code order `00, 01, 11, 10`.
 
 ### 3. Make pairs
 
-- Pair \(m_3,m_7\): B and C remain 1, giving \(BC\).
-- Pair \(m_5,m_7\): A and C remain 1, giving \(AC\).
-- Pair \(m_6,m_7\): A and B remain 1, giving \(AB\).
+- Pair $m_3,m_7$: B and C remain 1, giving $BC$.
+- Pair $m_5,m_7$: A and C remain 1, giving $AC$.
+- Pair $m_6,m_7$: A and B remain 1, giving $AB$.
 
-**Grouping guide (the groups overlap at cell \(m_7\)):**
+**Grouping guide (the groups overlap at cell $m_7$):**
 
 <img src="images/11_b_q7_kmap_3var.png" alt="Three-Variable K-map" width="500">
 
 ### 4. Simplified expression
 
-\[
+$$
 F=BC+AC+AB
-\]
+$$
 
-\[
+$$
 \boxed{F=AB+AC+BC}
-\]
+$$
 
-**Conclusion:** The minimum SOP expression is \(AB+AC+BC\). This is also the carry expression of a full adder.
+**Conclusion:** The minimum SOP expression is $AB+AC+BC$. This is also the carry expression of a full adder.
 
 ---
 
@@ -820,9 +820,9 @@ A **half adder** is a combinational circuit that adds two one-bit inputs A and B
 
 **Boolean expressions:**
 
-\[
+$$
 \boxed{Sum=A\oplus B},\qquad\boxed{Carry=AB}
-\]
+$$
 
 **Logic circuit:**
 
@@ -830,35 +830,35 @@ A **half adder** is a combinational circuit that adds two one-bit inputs A and B
 
 ### 2. Full adder using two half adders and one OR gate
 
-A **full adder** adds A, B and carry input \(C_{in}\).
+A **full adder** adds A, B and carry input $C_{in}$.
 
 **First half adder:**
 
-\[
+$$
 S_1=A\oplus B,\qquad C_1=AB
-\]
+$$
 
 **Second half adder:**
 
-\[
+$$
 Sum=S_1\oplus C_{in},\qquad C_2=S_1C_{in}
-\]
+$$
 
 **OR the two carry outputs:**
 
-\[
+$$
 C_{out}=C_1+C_2
-\]
+$$
 
 Therefore:
 
-\[
+$$
 \boxed{Sum=A\oplus B\oplus C_{in}}
-\]
+$$
 
-\[
+$$
 \boxed{C_{out}=AB+C_{in}(A\oplus B)}
-\]
+$$
 
 **Block diagram:**
 
@@ -872,7 +872,7 @@ Therefore:
 
 **Answer:** A **4:1 multiplexer** selects one of four data inputs and forwards it to one output. It uses two select lines.
 
-Inputs: \(I_0,I_1,I_2,I_3\); select lines: \(S_1,S_0\); output: \(Y\).
+Inputs: $I_0,I_1,I_2,I_3$; select lines: $S_1,S_0$; output: $Y$.
 
 ### 1. Block diagram
 
@@ -880,29 +880,29 @@ Inputs: \(I_0,I_1,I_2,I_3\); select lines: \(S_1,S_0\); output: \(Y\).
 
 ### 2. Truth table
 
-| \(S_1\) | \(S_0\) | Selected input | Output |
+| $S_1$ | $S_0$ | Selected input | Output |
 |---:|---:|---|---|
-| 0 | 0 | \(I_0\) | \(I_0\) |
-| 0 | 1 | \(I_1\) | \(I_1\) |
-| 1 | 0 | \(I_2\) | \(I_2\) |
-| 1 | 1 | \(I_3\) | \(I_3\) |
+| 0 | 0 | $I_0$ | $I_0$ |
+| 0 | 1 | $I_1$ | $I_1$ |
+| 1 | 0 | $I_2$ | $I_2$ |
+| 1 | 1 | $I_3$ | $I_3$ |
 
 ### 3. Boolean expression
 
-\[
+$$
 \boxed{Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3}
-\]
+$$
 
 ### 4. Working
 
-- `00` selects \(I_0\).
-- `01` selects \(I_1\).
-- `10` selects \(I_2\).
-- `11` selects \(I_3\).
+- `00` selects $I_0$.
+- `01` selects $I_1$.
+- `10` selects $I_2$.
+- `11` selects $I_3$.
 
 ### 5. Construction using three 2:1 MUXes
 
-The first stage uses two MUXes controlled by \(S_0\). The second stage uses one MUX controlled by \(S_1\).
+The first stage uses two MUXes controlled by $S_0$. The second stage uses one MUX controlled by $S_1$.
 
 <img src="images/15_b_q9_mux_4_from_2.png" alt="4:1 MUX using Three 2:1 MUXes" width="580">
 
@@ -920,7 +920,7 @@ An **encoder** converts one active input among four input lines into a 2-bit bin
 
 **Truth table:**
 
-| \(D_3\) | \(D_2\) | \(D_1\) | \(D_0\) | \(Y_1\) | \(Y_0\) |
+| $D_3$ | $D_2$ | $D_1$ | $D_0$ | $Y_1$ | $Y_0$ |
 |---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 1 | 0 | 0 |
 | 0 | 0 | 1 | 0 | 0 | 1 |
@@ -929,9 +929,9 @@ An **encoder** converts one active input among four input lines into a 2-bit bin
 
 **Boolean expressions:**
 
-\[
+$$
 \boxed{Y_1=D_2+D_3},\qquad\boxed{Y_0=D_1+D_3}
-\]
+$$
 
 **Logic circuit:**
 
@@ -945,7 +945,7 @@ A **decoder** converts a 2-bit binary input into one of four active output lines
 
 **Truth table:**
 
-| \(A_1\) | \(A_0\) | \(D_0\) | \(D_1\) | \(D_2\) | \(D_3\) |
+| $A_1$ | $A_0$ | $D_0$ | $D_1$ | $D_2$ | $D_3$ |
 |---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 0 | 1 | 0 | 1 | 0 | 0 |
@@ -954,12 +954,12 @@ A **decoder** converts a 2-bit binary input into one of four active output lines
 
 **Boolean expressions:**
 
-\[
+$$
 D_0=A_1'A_0',\quad D_1=A_1'A_0
-\]
-\[
+$$
+$$
 D_2=A_1A_0',\quad D_3=A_1A_0
-\]
+$$
 
 **Block diagram:**
 
@@ -977,62 +977,62 @@ D_2=A_1A_0',\quad D_3=A_1A_0
 
 Inputs: Set S and Reset R. The following table assumes an active-high SR flip-flop.
 
-| S | R | \(Q(t+1)\) | Operation |
+| S | R | $Q(t+1)$ | Operation |
 |---:|---:|---|---|
-| 0 | 0 | \(Q(t)\) | Hold |
+| 0 | 0 | $Q(t)$ | Hold |
 | 0 | 1 | 0 | Reset |
 | 1 | 0 | 1 | Set |
 | 1 | 1 | Invalid | Not permitted |
 
 Characteristic equation for valid input combinations:
 
-\[
+$$
 \boxed{Q(t+1)=S+R'Q(t)}
-\]
+$$
 
 ### 2. JK flip-flop
 
-| J | K | \(Q(t+1)\) | Operation |
+| J | K | $Q(t+1)$ | Operation |
 |---:|---:|---|---|
-| 0 | 0 | \(Q(t)\) | Hold |
+| 0 | 0 | $Q(t)$ | Hold |
 | 0 | 1 | 0 | Reset |
 | 1 | 0 | 1 | Set |
-| 1 | 1 | \(Q'(t)\) | Toggle |
+| 1 | 1 | $Q'(t)$ | Toggle |
 
-\[
+$$
 \boxed{Q(t+1)=JQ'(t)+K'Q(t)}
-\]
+$$
 
 ### 3. D flip-flop
 
-| D | \(Q(t+1)\) | Operation |
+| D | $Q(t+1)$ | Operation |
 |---:|---:|---|
 | 0 | 0 | Store 0 |
 | 1 | 1 | Store 1 |
 
-\[
+$$
 \boxed{Q(t+1)=D}
-\]
+$$
 
 ### 4. T flip-flop
 
-| T | \(Q(t+1)\) | Operation |
+| T | $Q(t+1)$ | Operation |
 |---:|---|---|
-| 0 | \(Q(t)\) | Hold |
-| 1 | \(Q'(t)\) | Toggle |
+| 0 | $Q(t)$ | Hold |
+| 1 | $Q'(t)$ | Toggle |
 
-\[
+$$
 \boxed{Q(t+1)=T\oplus Q(t)}
-\]
+$$
 
 ### 5. Comparison
 
 | Flip-flop | Inputs | Main operation | Characteristic equation |
 |---|---|---|---|
-| SR | S, R | Set, reset, hold | \(Q^+=S+R'Q\), valid inputs only |
-| JK | J, K | Set, reset, hold, toggle | \(Q^+=JQ'+K'Q\) |
-| D | D | Stores input bit | \(Q^+=D\) |
-| T | T | Toggles when T=1 | \(Q^+=T\oplus Q\) |
+| SR | S, R | Set, reset, hold | $Q^+=S+R'Q$, valid inputs only |
+| JK | J, K | Set, reset, hold, toggle | $Q^+=JQ'+K'Q$ |
+| D | D | Stores input bit | $Q^+=D$ |
+| T | T | Toggles when T=1 | $Q^+=T\oplus Q$ |
 
 **Note:** Active-low NAND-based SR latches use a different input convention.
 
@@ -1070,7 +1070,7 @@ Multiple bits are loaded simultaneously and appear simultaneously at the outputs
 
 A **universal shift register** supports four operations: hold, shift right, shift left and parallel load. A common control convention is:
 
-| \(S_1\) | \(S_0\) | Operation |
+| $S_1$ | $S_0$ | Operation |
 |---:|---:|---|
 | 0 | 0 | Hold |
 | 0 | 1 | Shift right |
@@ -1093,23 +1093,23 @@ The control coding can vary by IC or design; the table shows one common conventi
 
 An up counter increments its binary value by one for each active clock pulse.
 
-\[
+$$
 000\rightarrow001\rightarrow010\rightarrow011
-\]
-\[
+$$
+$$
 \rightarrow100\rightarrow101\rightarrow110\rightarrow111\rightarrow000
-\]
+$$
 
 ### 2. Down counter
 
 A down counter decrements its binary value by one for each active clock pulse.
 
-\[
+$$
 111\rightarrow110\rightarrow101\rightarrow100
-\]
-\[
+$$
+$$
 \rightarrow011\rightarrow010\rightarrow001\rightarrow000\rightarrow111
-\]
+$$
 
 ### 3. Up/down counter
 
@@ -1124,33 +1124,33 @@ An up/down counter can count in either direction. A direction-control input sele
 
 ### 4. Number of flip-flops
 
-For a MOD-\(M\) counter:
+For a MOD-$M$ counter:
 
-\[
+$$
 \boxed{n=\lceil\log_2 M\rceil}
-\]
+$$
 
-- **MOD-5:** \(2^2=4<5\), \(2^3=8\geq5\) → **3 flip-flops**.
-- **MOD-12:** \(2^3=8<12\), \(2^4=16\geq12\) → **4 flip-flops**.
-- **MOD-32:** \(2^5=32\) → **5 flip-flops**.
+- **MOD-5:** $2^2=4<5$, $2^3=8\geq5$ → **3 flip-flops**.
+- **MOD-12:** $2^3=8<12$, $2^4=16\geq12$ → **4 flip-flops**.
+- **MOD-32:** $2^5=32$ → **5 flip-flops**.
 
 ### 5. Output frequency of a 4-bit counter
 
-A 4-bit binary counter divides the input clock by \(2^4=16\) at its most significant flip-flop output.
+A 4-bit binary counter divides the input clock by $2^4=16$ at its most significant flip-flop output.
 
 Given:
 
-\[
+$$
 f_{clock}=32\text{ kHz}
-\]
+$$
 
-\[
+$$
 f_{out}=\frac{f_{clock}}{2^n}=\frac{32,000}{16}
-\]
+$$
 
-\[
+$$
 \boxed{f_{out}=2,000\text{ Hz}=2\text{ kHz}}
-\]
+$$
 
 **Final results:**
 
@@ -1195,15 +1195,15 @@ Given input sequence: `1, 1, 0, 1`. Initial state: A.
 
 **State sequence:**
 
-\[
+$$
 \boxed{A\rightarrow B\rightarrow B\rightarrow A\rightarrow B}
-\]
+$$
 
 **Output sequence:**
 
-\[
+$$
 \boxed{1,\ 1,\ 0,\ 1}
-\]
+$$
 
 **Conclusion:** Starting from A and applying inputs `1, 1, 0, 1`, the machine visits B, B, A and B, and produces outputs `1, 1, 0, 1`. The output equals the current input in this particular state table; the output is written on transitions, making it a Mealy-style table.
 
@@ -1219,15 +1219,15 @@ In a **Moore machine**, the output depends only on the present state.
 
 **Output equation:**
 
-\[
+$$
 \boxed{Z=f(Q)}
-\]
+$$
 
 **Next-state equation:**
 
-\[
+$$
 \boxed{Q^+=g(Q,X)}
-\]
+$$
 
 where Q is present state, Q+ is next state, X is input, and Z is output.
 
@@ -1241,15 +1241,15 @@ In a **Mealy machine**, the output depends on both the present state and current
 
 **Output equation:**
 
-\[
+$$
 \boxed{Z=f(Q,X)}
-\]
+$$
 
 **Next-state equation:**
 
-\[
+$$
 \boxed{Q^+=g(Q,X)}
-\]
+$$
 
 <img src="images/26_b_q15_mealy_model.png" alt="Mealy Machine Architecture" width="650">
 
@@ -1260,7 +1260,7 @@ The output is associated with transitions and can respond to a change in input, 
 | Basis | Moore machine | Mealy machine |
 |---|---|---|
 | Output depends on | Present state only | Present state and input |
-| Output equation | \(Z=f(Q)\) | \(Z=f(Q,X)\) |
+| Output equation | $Z=f(Q)$ | $Z=f(Q,X)$ |
 | Output association | States | Transitions |
 | Output response | Usually changes after a state transition | May change when input changes |
 | Number of states | May require more states for equivalent behavior | Often uses fewer states for equivalent behavior |
@@ -1310,36 +1310,36 @@ The output is associated with transitions and can respond to a change in input, 
 
 | Law | Expression |
 |---|---|
-| Identity OR | \(A+0=A\) |
-| Identity AND | \(A\cdot1=A\) |
-| Null OR | \(A+1=1\) |
-| Null AND | \(A\cdot0=0\) |
-| Idempotent OR | \(A+A=A\) |
-| Idempotent AND | \(AA=A\) |
-| Complement OR | \(A+A'=1\) |
-| Complement AND | \(AA'=0\) |
-| Involution | \((A')'=A\) |
-| Absorption | \(A+AB=A\) |
-| Absorption | \(A(A+B)=A\) |
-| De Morgan 1 | \((A+B)'=A'B'\) |
-| De Morgan 2 | \((AB)'=A'+B'\) |
+| Identity OR | $A+0=A$ |
+| Identity AND | $A\cdot1=A$ |
+| Null OR | $A+1=1$ |
+| Null AND | $A\cdot0=0$ |
+| Idempotent OR | $A+A=A$ |
+| Idempotent AND | $AA=A$ |
+| Complement OR | $A+A'=1$ |
+| Complement AND | $AA'=0$ |
+| Involution | $(A')'=A$ |
+| Absorption | $A+AB=A$ |
+| Absorption | $A(A+B)=A$ |
+| De Morgan 1 | $(A+B)'=A'B'$ |
+| De Morgan 2 | $(AB)'=A'+B'$ |
 
 ## C. Important Formulas
 
 | Topic | Formula |
 |---|---|
-| Positional notation | \(N=\sum_i d_i r^i\) |
+| Positional notation | $N=\sum_i d_i r^i$ |
 | 2's complement | Invert bits, then add 1 |
-| MOD-M counter flip-flops | \(n=\lceil\log_2 M\rceil\) |
-| Counter frequency division | \(f_{out}=f_{in}/2^n\) at the nth stage output |
-| Half adder Sum | \(S=A\oplus B\) |
-| Half adder Carry | \(C=AB\) |
-| Full adder Sum | \(S=A\oplus B\oplus C_{in}\) |
-| Full adder Carry | \(C_{out}=AB+AC_{in}+BC_{in}\) |
-| 2:1 MUX | \(Y=S'I_0+SI_1\) |
-| 4:1 MUX | \(Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3\) |
-| Moore output | \(Z=f(Q)\) |
-| Mealy output | \(Z=f(Q,X)\) |
+| MOD-M counter flip-flops | $n=\lceil\log_2 M\rceil$ |
+| Counter frequency division | $f_{out}=f_{in}/2^n$ at the nth stage output |
+| Half adder Sum | $S=A\oplus B$ |
+| Half adder Carry | $C=AB$ |
+| Full adder Sum | $S=A\oplus B\oplus C_{in}$ |
+| Full adder Carry | $C_{out}=AB+AC_{in}+BC_{in}$ |
+| 2:1 MUX | $Y=S'I_0+SI_1$ |
+| 4:1 MUX | $Y=S_1'S_0'I_0+S_1'S_0I_1+S_1S_0'I_2+S_1S_0I_3$ |
+| Moore output | $Z=f(Q)$ |
+| Mealy output | $Z=f(Q,X)$ |
 
 ## D. Basic Logic-Gate Truth Table
 
@@ -1354,10 +1354,10 @@ The output is associated with transitions and can respond to a change in input, 
 
 | Flip-flop | Inputs | Main operation | Characteristic equation |
 |---|---|---|---|
-| SR | S, R | Set / Reset / Hold; `11` invalid for active-high SR | \(Q^+=S+R'Q\), valid inputs only |
-| JK | J, K | Set / Reset / Hold / Toggle | \(Q^+=JQ'+K'Q\) |
-| D | D | Next state equals D | \(Q^+=D\) |
-| T | T | Toggle when T=1 | \(Q^+=T\oplus Q\) |
+| SR | S, R | Set / Reset / Hold; `11` invalid for active-high SR | $Q^+=S+R'Q$, valid inputs only |
+| JK | J, K | Set / Reset / Hold / Toggle | $Q^+=JQ'+K'Q$ |
+| D | D | Next state equals D | $Q^+=D$ |
+| T | T | Toggle when T=1 | $Q^+=T\oplus Q$ |
 
 ## F. Counter Quick Reference
 
@@ -1370,7 +1370,7 @@ The output is associated with transitions and can respond to a change in input, 
 | MOD-20 | 5 | 32 |
 | MOD-32 | 5 | 32 |
 
-A MOD-M counter uses M states out of the \(2^n\) states available from its n flip-flops.
+A MOD-M counter uses M states out of the $2^n$ states available from its n flip-flops.
 
 ## G. Diagram and Circuit Practice Index
 
@@ -1409,7 +1409,7 @@ A MOD-M counter uses M states out of the \(2^n\) states available from its n fli
 12. Confusing encoder and decoder directions.
 13. Treating a latch as edge-triggered; a latch is level-sensitive.
 14. Forgetting the invalid `S=R=1` condition for a basic active-high SR flip-flop.
-15. Using the wrong number of flip-flops for a MOD counter; use \(2^n\geq M\).
+15. Using the wrong number of flip-flops for a MOD counter; use $2^n\geq M$.
 16. Forgetting that a 4-bit binary counter's MSB output divides the clock by 16.
 17. Omitting input/output labels from a Mealy state diagram.
 18. Labelling Moore outputs on transitions instead of associating them with states.
